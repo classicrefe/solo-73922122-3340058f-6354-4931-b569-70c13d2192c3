@@ -1,0 +1,14 @@
+services:
+  cards:
+    build: .
+    image: card-release:local
+    ports:
+      - "8000:8000"
+    environment:
+      CARD_DB_PATH: /data/cards.db
+    volumes:
+      - card-data:/data
+    restart: unless-stopped
+
+volumes:
+  card-data:
